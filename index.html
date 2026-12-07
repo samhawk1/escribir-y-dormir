@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Escribir y dormir: un refugio para poemas, relatos y otras cosas que no siempre sabemos decir.">
+  <title>Escribir y dormir — Archivo literario</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #111211; --panel: #181a18; --panel2: #1e211e; --text: #e8e5dc;
+      --muted: #9b9b90; --line: #30332e; --accent: #b6c1a4; --accent2: #d7c6a3;
+      --serif: "Playfair Display", Georgia, serif; --sans: "DM Sans", sans-serif;
+      --mono: "DM Mono", monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    .wrap { width: min(1120px, calc(100% - 48px)); margin: auto; }
+    .topline { border-bottom: 1px solid var(--line); }
+    .topline-inner { display:flex; justify-content:space-between; align-items:center; padding: 15px 0; color:var(--muted); font: 11px var(--mono); letter-spacing:.12em; text-transform:uppercase; }
+    .status { display:flex; align-items:center; gap:9px; }
+    .dot { width:6px; height:6px; background:var(--accent); border-radius:50%; box-shadow:0 0 12px #b6c1a477; }
+    header { padding: 72px 0 48px; }
+    .eyebrow { color:var(--accent); font:11px var(--mono); letter-spacing:.2em; text-transform:uppercase; }
+    h1 { font: 500 clamp(52px, 9vw, 104px)/.98 var(--serif); letter-spacing:-.055em; margin:22px 0 18px; }
+    h1 em { color:var(--accent2); font-weight:400; }
+    .intro { max-width:540px; color:#b7b7ac; font: 17px/1.8 var(--serif); }
+    .hero-foot { display:flex; justify-content:space-between; align-items:end; gap:20px; margin-top:54px; padding-top:18px; border-top:1px solid var(--line); }
+    .hero-note { color:var(--muted); font:11px var(--mono); letter-spacing:.08em; text-transform:uppercase; }
+    .scroll-link { color:var(--accent); font:11px var(--mono); letter-spacing:.1em; text-transform:uppercase; }
+    .section-head { display:flex; align-items:end; justify-content:space-between; gap:20px; margin:30px 0 20px; }
+    h2 { font: 400 35px var(--serif); margin:0; letter-spacing:-.03em; }
+    .count { color:var(--muted); font:11px var(--mono); }
+    .toolbar { display:flex; flex-wrap:wrap; justify-content:space-between; gap:14px; padding:16px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+    .filters { display:flex; flex-wrap:wrap; gap:7px; }
+    .filter { background:transparent; color:var(--muted); border:1px solid var(--line); border-radius:99px; padding:8px 13px; font:11px var(--mono); transition:.2s; }
+    .filter:hover, .filter.active { background:var(--accent); border-color:var(--accent); color:#151712; }
+    .search { background:var(--panel); border:1px solid var(--line); color:var(--text); padding:9px 13px; border-radius:3px; min-width:210px; outline:none; }
+    .search:focus { border-color:var(--accent); }
+    .grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; padding:24px 0 80px; }
+    .card { min-height:260px; padding:23px; background:var(--panel); border:1px solid var(--line); display:flex; flex-direction:column; transition:transform .25s, border-color .25s; }
+    .card:hover { transform:translateY(-4px); border-color:#68725f; }
+    .card-top { display:flex; justify-content:space-between; gap:10px; color:var(--muted); font:10px var(--mono); letter-spacing:.1em; text-transform:uppercase; }
+    .category { color:var(--accent); }
+    .card h3 { font: 400 27px/1.2 var(--serif); margin:29px 0 12px; }
+    .excerpt { color:#aaa99f; font:14px/1.7 var(--serif); margin:0 0 25px; }
+    .read { margin-top:auto; padding-top:15px; border-top:1px solid var(--line); color:var(--accent2); font:10px var(--mono); letter-spacing:.12em; text-transform:uppercase; }
+    .empty { grid-column:1/-1; color:var(--muted); padding:40px 0; font:16px var(--serif); }
+    .about { background:#171a17; border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:66px 0; }
+    .about-grid { display:grid; grid-template-columns:1fr 2fr; gap:50px; }
+    .about h2 { max-width:260px; }
+    .about-copy { max-width:650px; color:#b7b7ac; font:17px/1.9 var(--serif); }
+    .about-copy p { margin:0 0 15px; }
+    .signature { color:var(--accent2); font:italic 24px var(--serif); margin-top:25px; }
+    footer { padding:26px 0 34px; display:flex; justify-content:space-between; gap:20px; color:var(--muted); font:10px var(--mono); letter-spacing:.1em; text-transform:uppercase; }
+    .modal { position:fixed; inset:0; z-index:10; display:none; place-items:center; padding:20px; background:#080908eF; }
+    .modal.open { display:grid; }
+    .reader { position:relative; width:min(720px,100%); max-height:88vh; overflow:auto; background:#181a18; border:1px solid #454a40; padding:clamp(25px,6vw,60px); }
+    .close { position:absolute; top:18px; right:20px; background:none; border:0; color:var(--muted); font:22px var(--sans); }
+    .reader h2 { font-size:clamp(32px,6vw,50px); margin:24px 0 8px; }
+    .reader .body { white-space:pre-wrap; color:#d0cec4; font:18px/2 var(--serif); margin-top:30px; }
+    .reader-meta { color:var(--muted); font:10px var(--mono); letter-spacing:.12em; text-transform:uppercase; }
+    @media (max-width:760px) {
+      .wrap { width:min(100% - 32px, 600px); }
+      header { padding:55px 0 35px; }
+      .grid { grid-template-columns:1fr; padding-bottom:55px; }
+      .card { min-height:220px; }
+      .about-grid { grid-template-columns:1fr; gap:20px; }
+      .hero-foot { align-items:start; flex-direction:column; }
+      footer { flex-direction:column; }
+      .search { width:100%; }
+      .toolbar { align-items:stretch; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topline">
+    <div class="wrap topline-inner">
+      <a href="#">E / D — archivo literario</a>
+      <span class="status"><i class="dot"></i> un espacio para leer despacio</span>
+    </div>
+  </div>
+
+  <header class="wrap">
+    <div class="eyebrow">Cuaderno digital · Desde 2026</div>
+    <h1>Escribir <em>y</em><br>dormir.</h1>
+    <p class="intro">Un refugio para las cosas que no siempre sabemos decir. Poemas, relatos y fragmentos encontrados entre una noche larga y la siguiente.</p>
+    <div class="hero-foot">
+      <span class="hero-note">Literatura · memoria · ficción</span>
+      <a class="scroll-link" href="#archivo">Explorar el archivo ↓</a>
+    </div>
+  </header>
+
+  <main id="archivo" class="wrap">
+    <div class="section-head">
+      <div><div class="eyebrow">01 / publicaciones</div><h2>El archivo</h2></div>
+      <span class="count" id="result-count"></span>
+    </div>
+    <div class="toolbar">
+      <div class="filters" id="filters">
+        <button class="filter active" data-category="Todos">Todo</button>
+        <button class="filter" data-category="Poesía">Poesía</button>
+        <button class="filter" data-category="Relatos">Relatos</button>
+        <button class="filter" data-category="Novelas">Novelas</button>
+        <button class="filter" data-category="Fragmentos">Fragmentos</button>
+      </div>
+      <input class="search" id="search" type="search" placeholder="Buscar en el archivo..." aria-label="Buscar publicaciones">
+    </div>
+    <div class="grid" id="posts"></div>
+  </main>
+
+  <section class="about" id="autora">
+    <div class="wrap about-grid">
+      <div><div class="eyebrow">02 / quien escribe</div><h2>Detrás de las palabras.</h2></div>
+      <div class="about-copy">
+        <p>Este espacio reúne textos, ideas y pequeños mundos. Es una biblioteca personal: algunas cosas están terminadas; otras todavía están aprendiendo a ser.</p>
+        <p>La escritura no siempre necesita explicar. A veces alcanza con dejar una puerta entreabierta.</p>
+        <div class="signature">— Sam</div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="wrap">
+    <span>Escribir y dormir © <span id="year"></span></span>
+    <span>Hecho con palabras y un poco de insomnio.</span>
+  </footer>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="reader-title">
+    <article class="reader">
+      <button class="close" id="close" aria-label="Cerrar">×</button>
+      <div class="reader-meta" id="reader-meta"></div>
+      <h2 id="reader-title"></h2>
+      <div class="body" id="reader-body"></div>
+    </article>
+  </div>
+
+  <script>
+    /*
+      CÓMO AGREGAR UN TEXTO:
+      Copiá este bloque dentro de la lista POSTS, separándolo con una coma:
+      {
+        title: "Título de tu texto",
+        category: "Poesía", // Poesía, Relatos, Novelas o Fragmentos
+        date: "2026-12-07",
+        excerpt: "Una pequeña descripción para la tarjeta.",
+        content: `Pegá acá el texto completo. Podés hacer saltos de línea.`
+      }
+      IMPORTANTE: guardá el archivo y volvé a subirlo a tu web para publicar los cambios.
+    */
+    const POSTS = [
+      {
+        title: "Una habitación encendida",
+        category: "Fragmentos",
+        date: "2026-12-07",
+        excerpt: "Hay lugares a los que volvemos incluso cuando ya no existen.",
+        content: `Este es un texto de ejemplo para mostrar cómo se verá una publicación.
+
+Reemplazalo por uno de tus escritos cuando estés lista. No hace falta que una página esté llena desde el primer día; también puede empezar como empiezan los cuadernos: con una sola frase.`
+      },
+      {
+        title: "Las cosas que dejamos despiertas",
+        category: "Poesía",
+        date: "2026-12-07",
+        excerpt: "Un poema de muestra. Acá podés poner las primeras líneas de tu poema.",
+        content: `Este espacio es tuyo.
+
+Pegá acá tu poema, respetando los saltos de línea. La página los va a conservar al abrir la lectura.`
+      },
+      {
+        title: "La casa de las versiones posibles",
+        category: "Relatos",
+        date: "2026-12-07",
+        excerpt: "Un relato breve sobre todo lo que pudo haber sido.",
+        content: `Acá va el cuerpo de tu relato.
+
+Podés escribir varios párrafos y separarlos con una línea en blanco.`
+      }
+    ];
+
+    const postsEl = document.getElementById("posts");
+    const searchEl = document.getElementById("search");
+    const countEl = document.getElementById("result-count");
+    let activeCategory = "Todos";
+
+    function formatDate(date) {
+      if (!date) return "Sin fecha";
+      const d = new Date(date + "T12:00:00");
+      return new Intl.DateTimeFormat("es-AR", { day:"2-digit", month:"short", year:"numeric" }).format(d);
+    }
+    function render() {
+      const term = searchEl.value.trim().toLocaleLowerCase("es");
+      const filtered = POSTS.filter(post => {
+        const categoryMatch = activeCategory === "Todos" || post.category === activeCategory;
+        const textMatch = `${post.title} ${post.excerpt} ${post.content}`.toLocaleLowerCase("es").includes(term);
+        return categoryMatch && textMatch;
+      });
+      countEl.textContent = `${String(filtered.length).padStart(2,"0")} publicaciones`;
+      postsEl.innerHTML = "";
+      if (!filtered.length) {
+        postsEl.innerHTML = '<p class="empty">Todavía no hay textos en esta sección. Quizás estén por llegar.</p>';
+        return;
+      }
+      filtered.forEach((post) => {
+        const card = document.createElement("button");
+        card.className = "card";
+        card.type = "button";
+        card.style.textAlign = "left";
+        card.innerHTML = `
+          <div class="card-top"><span class="category">${escapeHTML(post.category)}</span><span>${formatDate(post.date)}</span></div>
+          <h3>${escapeHTML(post.title)}</h3>
+          <p class="excerpt">${escapeHTML(post.excerpt)}</p>
+          <span class="read">Leer publicación ↗</span>`;
+        card.addEventListener("click", () => openPost(post));
+        postsEl.appendChild(card);
+      });
+    }
+    function escapeHTML(value) {
+      return String(value).replace(/[&<>"']/g, char => ({
+        "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#039;"
+      })[char]);
+    }
+    const modal = document.getElementById("modal");
+    function openPost(post) {
+      document.getElementById("reader-meta").textContent = `${post.category} / ${formatDate(post.date)}`;
+      document.getElementById("reader-title").textContent = post.title;
+      document.getElementById("reader-body").textContent = post.content;
+      modal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+    function closePost() {
+      modal.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+    document.getElementById("close").addEventListener("click", closePost);
+    modal.addEventListener("click", e => { if (e.target === modal) closePost(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closePost(); });
+    document.getElementById("filters").addEventListener("click", e => {
+      const button = e.target.closest("[data-category]");
+      if (!button) return;
+      activeCategory = button.dataset.category;
+      document.querySelectorAll(".filter").forEach(el => el.classList.toggle("active", el === button));
+      render();
+    });
+    searchEl.addEventListener("input", render);
+    document.getElementById("year").textContent = new Date().getFullYear();
+    render();
+  </script>
+</body>
+</html>
